@@ -44,4 +44,14 @@ In minimalisp, the second form must be explicitly used. This makes the runtime m
 
 **Permissive:** A mode which allows errors, like accessing unbound symbols, with some default behaviour, like returning `NIL`, instead of halting with a runtime error. Useful for executing randomly-generated programs without crashing.
 
-**Symbolic:** A mode which is designed explicitly for doing symbolic mathematics. unbound symbols are evaluated to themselves, and mathematical functions are re-defined so that they return an S expression which in standard mode would perform a calculation, but which are aware of their inverses (being able to cancel expressions on the top and bottom of a fraction, or to deduce the overall exponent of a symbol.) Within this mode, there will be some mechanism for defining operators (like `d/dx`).
+**Symbolic:** A mode which is designed explicitly for doing symbolic mathematics. Unbound symbols are evaluated to themselves, and mathematical functions are re-defined so that they return an S expression representation of themselves which in standard mode would perform a calculation. They are aware of their inverses (being able to cancel expressions on the top and bottom of a fraction, or to deduce the overall exponent of a symbol.) Within this mode, there will be some mechanism for defining operators (like `d/dx`).
+
+*some concrete examples of symbolic mode:*
+
+    (+ 2 3 5) ; => 10
+    (+ 2 3 seven) ; => (+ 5 seven)
+
+    (/ 4 2) ; exact fractions => 2
+    (/ 5 2) ; inexact fractions => (/ 5 2)
+
+    (/ (* 3 x) (* 7 (^ x 2))) ; => (/ 3 (* 7 x)) 
