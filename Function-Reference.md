@@ -1,12 +1,16 @@
-[Built-in functions:](#)
+[Built-in functions:](#built-in-functions)
 * `bind`
 * `with`
 * `eval`
 * `cons`
 * `car`
 * `cdr`
+
+[Stdin and Stdout](#stdin-and-stdout)
 * `puts`
 * `gets`
+
+[Built-in type manipulation](#built-in-type-manipulation)
 * `+`
 * `-`
 * `*`
@@ -14,16 +18,22 @@
 * `i/`
 * `%`
 * `round`
-* `rand`
 * `.`
 * `split`
+
+[Random numbers](#random-numbers)
+* `rand`
+
+[Logical operators](#logical-operators)
 * `=`
 * `==`
 * `>`
 * `<`
+
+[Looping](#looping)
 * `dowhile`
 
-[Standard library](#)
+[Extended Standard library](#extended-standard-library)
 
 * `apply`
 * `pos`
@@ -33,7 +43,7 @@
 * `or`
 * `randint`
 
-[Maths Library](#)
+[Maths Library](#maths-library)
 
 * `sin`
 * `cos`
