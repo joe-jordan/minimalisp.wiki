@@ -25,6 +25,7 @@
 * `rand`
 
 [Logical operators](#logical-operators)
+* `if`
 * `=`
 * `==`
 * `>`
