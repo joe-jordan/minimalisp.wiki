@@ -1,6 +1,52 @@
-## Built-in (available in every session/program):
+[Built-in functions:](#)
+* `bind`
+* `with`
+* `eval`
+* `cons`
+* `car`
+* `cdr`
+* `puts`
+* `gets`
+* `+`
+* `-`
+* `*`
+* `/`
+* `i/`
+* `%`
+* `round`
+* `rand`
+* `.`
+* `split`
+* `=`
+* `==`
+* `>`
+* `<`
+* `dowhile`
 
-*(apologies, I have yet to find out how to do internal links within a page.)*
+[Standard library](#)
+
+* `apply`
+* `pos`
+* `len`
+* `not`
+* `and`
+* `or`
+* `randint`
+
+[Maths Library](#)
+
+* `sin`
+* `cos`
+* `tan`
+* `asin`
+* `acos`
+* `atan`
+* `atan2`
+* `log`
+* `pi`
+* `exp`
+
+## Built-in functions:
 
 Note: arguments to function calls are evaluated (see `EVAL`) before they are passed to the function. To pass them in literally, you need to `'` (quote) them.
 
@@ -68,6 +114,7 @@ Lisp lists like `(1 2 3 4)` are implemented traditionally as linked-lists of "pa
 Thus, `CAR` gets you the first item in a list, and `CDR` gets you the rest of the list as a new list. You can build pairs at runtime with `CONS`, or in your source with literal pairs `(a . b)`.
 
 ---
+### Stdin and Stdout
 
 `PUTS` and `GETS` allow reading and writing values from stdin and stdout. These are some of the other very few functions which can have side effects.
 
@@ -76,6 +123,8 @@ Thus, `CAR` gets you the first item in a list, and `CDR` gets you the rest of th
     (gets 'a) ; uses prompt "A>", and binds whatever it gets to symbol A.
 
 ---
+
+### Built-in type manipulation
 
 Functions that manipulate numbers: `+`, `-`, `*`, `/` all do what they say on the tin. 
 
@@ -99,6 +148,15 @@ If that last one surprised you, you are looking for `i/` and `%`:
 
 ---
 
+String manipulation functions: `.` for concatenation and `SPLIT` for tokenisation of strings.
+
+    (. "This " "is " "acceptable.") ; => "This is acceptable."
+    (split " " "This is acceptable.") ; => ("This" "is" "acceptable.")
+
+---
+
+### Random numbers
+
 `RAND` returns a pseudo-random number between 0.0 and 1.0:
 
     (rand) ; => 0.40125782
@@ -109,12 +167,7 @@ If that last one surprised you, you are looking for `i/` and `%`:
 
 ---
 
-String manipulation functions: `.` for concatenation and `SPLIT` for tokenisation of strings.
-
-    (. "This " "is " "acceptable.") ; => "This is acceptable."
-    (split " " "This is acceptable.") ; => ("This" "is" "acceptable.")
-
----
+### Logical Operators
 
 `IF` will test its first argument, and if it is not `NIL`, an unbound symbol or 0 it will `EVAL` its second argument, otherwise its third (if provided.)
 
@@ -142,6 +195,8 @@ You can build tests with comparison operators, which all return `1` or `NIL`:
 
 ---
 
+### Looping
+
 `DOWHILE` allows you to run `EVAL` in repeating loops. It takes a function body, just like `EVAL` and `WITH`, and runs it until it returns a value which `IF` takes as false (i.e. `NIL`, `0`, or an empty list.) *Example:*
 
     (dowhile '(if 'i NIL '(bind i 0))
@@ -151,9 +206,9 @@ You can build tests with comparison operators, which all return `1` or `NIL`:
 
 ---
 
-## Standard Library in Lisp: `stdlib.l` 
+## Extended Standard Library 
 
-(activate these functions by running the interpreter with `-l`.)
+These functions are not enabled by default, because they can be implemented in the language. They are available when running the interpreter with `-l`.)
 
   * `APPLY` invokes its first argument (a function) with its second as a list of arguments. This is useful if you have a list, and want to pass the list straight to a function.
   * `POS` finds an object (`=`) in a list and returns its index.
@@ -165,7 +220,7 @@ You can build tests with comparison operators, which all return `1` or `NIL`:
 
 ---
 
-## Maths Library `math.py` 
+## Maths Library 
 
 (activate these functions in the interpreter with `-m`.)
 
