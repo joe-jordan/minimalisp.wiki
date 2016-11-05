@@ -224,7 +224,8 @@ You can build tests with comparison operators, which all return `1` or `NIL`:
 
 `IMPORT` allows you to load other libraries and call functions from them. You specify the path to the lisp file: this function will `eval` it in its own environment (it won't see your local variables) and then any top level symbol bindings will be imported into your program. When you run an imported function, it cannot see your local scope.
 
-    ; imports the extended standard library, when the minimalisp tree is the working directory.
+    ; imports the extended standard library, when the minimalisp tree
+    ; is the working directory.
     (import "lib/ext.l")
 
 ---
