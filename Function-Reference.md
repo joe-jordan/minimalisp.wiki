@@ -34,6 +34,9 @@
 [Looping](#looping)
 * `dowhile`
 
+[Scope](#scope)
+* `import`
+
 [Extended Standard library](#extended-standard-library)
 
 * `apply`
@@ -217,11 +220,20 @@ You can build tests with comparison operators, which all return `1` or `NIL`:
 
 ---
 
+### Scope
+
+`IMPORT` allows you to load other libraries and call functions from them. You specify the path to the lisp file: this function will `eval` it in its own environment (it won't see your local variables) and then any top level symbol bindings will be imported into your program. When you run an imported function, it cannot see your local scope.
+
+    ; imports the extended standard library, when the minimalisp tree is the working directory.
+    (import "lib/ext.l")
+
+---
+
 ## Extended Standard Library 
 
 These functions are not enabled by default, because they can be implemented in the language. They are available when running the interpreter with `-l`.)
 
-  * `APPLY` invokes its first argument (a function) with its second as a list of arguments. This is useful if you have a list, and want to pass the list straight to a function.
+  * `APPLY` invokes its first argument (a function) with its second as a list of arguments. This is useful if you have a list, and want to pass the list straight to a function. (broken by new scoping rules - fix TBD)
   * `POS` finds an object (`=`) in a list and returns its index.
   * `LEN` returns the length of a list.
   * `NOT` inverts logical expressions.
