@@ -38,6 +38,18 @@ before being executed, so that both branches weren't run regardless of the resul
 
 In minimalisp, the second form must be explicitly used. This makes the runtime much simpler, since we don't need any special cases for special macro functions. Note that this doesn't reduce the power of the lisp: you can still transform and manipulate code before running it, because the language is still homoiconic (the S expression data structure is both data and executable as code at the same time.)
 
+## Scope
+
+In an earlier version of this language, scope was only prevented from *leaking out*, but it always *leaked in*: that is, when a function exited it only leaked its return value, not any local variables, but all the local variables of the calling function(s) were visible to it.
+
+In order to enable *some* separation of concerns, scoping rules were introduced. Scope is now restricted to files, and we load other files using the `import` function. This will:
+
+ * load the file specified in a new context containing the built in functions only.
+ * execute the file in order to discover symbol bindings/function definitions, but *tag the functions as belonging to the library environment*.
+ * apply the bindings into the script which called `import`.
+
+When the script calls an `import`ed function, its local variables will not be leaked to the function: it will only see data passed in arguments from the enclosing scope. This means you don't need to worry about variable name clashes.
+
 ### Nonstandard modes of execution
 
 *this section refers to features which may not yet have been implemented, but which are planned.*
